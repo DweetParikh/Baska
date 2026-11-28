@@ -12,7 +12,7 @@ import { ThemeToggle } from "./theme";
 // The wallet button renders differently on the server and client; load it client-side only.
 const WalletMultiButton = dynamic(() => import("@solana/wallet-adapter-react-ui").then((m) => m.WalletMultiButton), {
   ssr: false,
-  loading: () => <div className="h-[38px] w-32 animate-pulse rounded-[10px] bg-elevated" />,
+  loading: () => <div className="h-9.5 w-32 animate-pulse rounded-[10px] bg-elevated" />,
 });
 
 const LINKS = [
@@ -48,7 +48,7 @@ export function Header() {
                   className={`relative rounded-lg px-3 py-2 text-sm font-medium transition-colors ${isActive(l.href) ? "text-ink" : "text-soft hover:text-ink"}`}
                 >
                   {l.label}
-                  {isActive(l.href) && <span className="absolute inset-x-3 -bottom-[17px] h-0.5 rounded-full bg-brand" />}
+                  {isActive(l.href) && <span className="absolute inset-x-3 -bottom-4.25 h-0.5 rounded-full bg-brand" />}
                 </Link>
               ))}
             </nav>
