@@ -10,3 +10,10 @@ api/.pgdata/
 *.tsbuildinfo
 next-env.d.ts
 logs/
+
+# runtime logs
+logs/
+*.log
+
+# Windows download metadata
+*:Zone.Identifier
