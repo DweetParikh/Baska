@@ -35,12 +35,6 @@ export function Header() {
 
   return (
     <>
-      {IS_MOCK && (
-        <div className="border-b border-warn/25 bg-warn/10 px-4 py-1.5 text-center text-xs font-medium text-warn">
-          {CLUSTER === "localnet" ? "Localnet" : "Devnet"} demo — mock tokens with no real value. Prices are real market quotes; set your wallet to{" "}
-          {CLUSTER === "localnet" ? "localnet" : "Devnet"}.
-        </div>
-      )}
       <header className="sticky top-0 z-30 border-b border-line bg-canvas/85 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
           <div className="flex items-center gap-10">

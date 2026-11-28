@@ -39,7 +39,6 @@ export default function Home() {
             <Stat label="Total value locked" value={funds ? fmtUsd(tvl) : <Skeleton className="h-7 w-24" />} />
             <Stat label="Funds" value={funds ? funds.length : <Skeleton className="h-7 w-8" />} />
           </div>
-          <p className="mt-4 border-t border-line pt-3 text-xs text-muted">Devnet demo: mock tokens with no real value, priced from real market quotes.</p>
         </Card>
       </section>
 
