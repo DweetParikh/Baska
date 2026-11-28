@@ -29,7 +29,7 @@ anchor deploy --provider.cluster devnet --provider.wallet <admin.json>   # admin
 
 ADMIN_KEYPAIR=<admin.json> npm run seed          # mints, feeds, liquidity, 4 funds, seed deposits (idempotent)
 npm run oracle                                   # REQUIRED: keeps mock prices < 60s old
-npm run api:generate                             # Prisma client (not committed)
+npm run api:generate                             # Prisma client 
 npm run api:dev-db                               # local-only embedded Postgres; use a real Postgres elsewhere
 DATABASE_URL=postgresql://postgres:postgres@127.0.0.1:5433/postgres DB_POOL_MAX=1 \
   REDIS_URL=redis://127.0.0.1:6379 CLUSTER=devnet FAUCET_KEYPAIR=keys/faucet.json \
