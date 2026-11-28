@@ -3,9 +3,7 @@
 On-chain mutual funds of tokenized stocks on Solana. Users deposit USDC into a fund vault and receive
 fund shares; the vault holds a basket of tokens. Share price = NAV of the basket. **No promised yield.**
 
-> **Status: devnet demo.** Real tokenized stocks and Pyth equity feeds don't exist on devnet, so the
-> demo uses mock tokens, an admin-writable `MockPriceFeed` (prices are **simulated**) and a mock DEX.
-> There is no Pyth reader or Jupiter/Sunrise swap yet, so this is **not mainnet-ready**.
+> **Status: devnet demo.**
 
 ## Layout
 
@@ -51,10 +49,10 @@ If the price updater stops, deposits, USDC withdrawals and swaps fail with `Orac
 ## Tests
 
 ```bash
-anchor test --skip-build                 # 40 integration tests on Surfpool (program, swaps, keeper, backend)
-cargo test -p baska_vault --lib       # 14 unit tests (math, oracle rules)
-npm run test:keeper                      # planner unit tests
-cd app && npm run check:devnet           # headless: the UI's tx builders against devnet
+anchor test --skip-build
+cargo test -p baska_vault --lib       
+npm run test:keeper                      
+cd app && npm run check:devnet           
 ```
 
 Not covered by any automated test: signing through a real browser wallet.
@@ -65,4 +63,3 @@ Not covered by any automated test: signing through a real browser wallet.
 - All assets in a fund must share one token program (SPL Token or Token-2022).
 - Positions track program deposits/redeems only; shares moved by plain token transfers aren't reflected.
 - The admin UI can pause/unpause; creating funds is done by the seed script.
-- Tokenized securities can carry eligibility/jurisdiction restrictions. Get legal advice before mainnet.
