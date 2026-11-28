@@ -7,7 +7,14 @@ export type DeployedStock = (typeof deployment.stocks)[number];
 export const CLUSTER = deployment.cluster; // "devnet" | "localnet" | "mainnet-beta"
 export const IS_MOCK = CLUSTER !== "mainnet-beta";
 export const RPC_URL = process.env.NEXT_PUBLIC_RPC_URL ?? deployment.rpcUrl;
-export const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3001";
+/** Tolerates common env typos: missing scheme ("x.up.railway.app"), trailing slash, a pasted "/health". */
+function normalizeApiUrl(raw: string | undefined): string {
+  let u = (raw ?? "").trim().replace(/^["']|["']$/g, "");
+  if (!u) return "http://localhost:3001";
+  if (!/^https?:\/\//i.test(u)) u = `https://${u}`;
+  return u.replace(/\/health\/?$/i, "").replace(/\/+$/, "");
+}
+export const API_URL = normalizeApiUrl(process.env.NEXT_PUBLIC_API_URL);
 
 export const PROGRAM_ID = new PublicKey(deployment.programId);
 export const USDC_MINT = new PublicKey(deployment.usdcMint);
