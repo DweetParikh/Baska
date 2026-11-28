@@ -1,5 +1,4 @@
 # Baska
-
 On-chain mutual funds of tokenized stocks on Solana. Users deposit USDC into a fund vault and receive
 fund shares; the vault holds a basket of tokens. Share price = NAV of the basket. **No promised yield.**
 
