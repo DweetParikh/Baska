@@ -88,7 +88,7 @@ fn transfer<'info>(
 /// TODO(mainnet): replace the mock leg with a CPI into Jupiter/Sunrise using route
 /// accounts from `remaining_accounts`; the same post-conditions apply unchanged.
 pub fn process_execute_swap<'info>(
-    mut ctx: Context<'info, ExecuteSwap<'info>>,
+    ctx: Context<'info, ExecuteSwap<'info>>,
     direction: SwapDirection,
     component_index: u8,
     amount_in: u64,
